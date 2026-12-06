@@ -50,7 +50,7 @@ sequenceDiagram
     autonumber
     actor Client
     participant Auth as AuthController (/auth)
-    participant Note as NoteController (/note)
+    participant NoteCtrl as NoteController (/note)
     participant DB as MongoDB
 
     Client->>Auth: POST /auth/register (email, password)
@@ -61,9 +61,9 @@ sequenceDiagram
     Auth->>DB: Verify credentials & store SHA-256 hashed refreshToken
     Auth-->>Client: 200 OK { accessToken (15m), refreshToken (30d) }
 
-    Client->>Note: GET /note (Authorization: Bearer <accessToken>)
-    Note->>DB: Query notes by ownerId from SecurityContext
-    Note-->>Client: 200 OK [ NoteResponse, ... ]
+    Client->>NoteCtrl: GET /note (Authorization: Bearer <accessToken>)
+    NoteCtrl->>DB: Query notes by ownerId from SecurityContext
+    NoteCtrl-->>Client: 200 OK [ NoteResponse, ... ]
 
     Client->>Auth: POST /auth/refresh { refreshToken }
     Auth->>DB: Validate, delete old refreshToken & store new hashed token
